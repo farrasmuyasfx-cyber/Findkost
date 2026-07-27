@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FindKost — Cari Kost Terdekat dari Kampus Unimal</title>
+<meta name="description" content="FindKost membantu mahasiswa Unimal menemukan kost terdekat, sesuai budget, lengkap dengan ulasan penghuni.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="logo" href="index.html"><span class="roof"></span>FindKost</a>
+    <div class="nav-links">
+      <a href="index.html#katalog">Katalog Kost</a>
+      <a href="index.html#tentang">Tentang</a>
+    </div>
+    <div style="display:flex; gap:10px;">
+      <a class="btn btn-ghost btn-sm" href="login.html">Masuk</a>
+      <a class="btn btn-primary btn-sm" href="register.html">Daftar</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow">🏠 Khusus area Kampus Unimal</span>
+    <h1>Kost dekat kampus, ketemu tanpa muter-muter.</h1>
+    <p>FindKost mengumpulkan kost di sekitar Universitas Malikussaleh — lengkap jarak ke kampus, harga, fasilitas, dan ulasan penghuni asli.</p>
+
+    <form class="search-panel" id="heroSearchForm">
+      <div class="field">
+        <label for="heroSearchInput">Cari nama / lokasi kost</label>
+        <input type="text" id="heroSearchInput" placeholder="Misal: Reuleut, Bukit Indah...">
+      </div>
+      <div class="field">
+        <label>Tipe kost</label>
+        <select disabled><option>Semua tipe</option></select>
+      </div>
+      <div class="field">
+        <label>Jarak dari kampus</label>
+        <select disabled><option>Terdekat dulu</option></select>
+      </div>
+      <button type="submit" class="btn btn-gold">Cari Kost</button>
+    </form>
+
+    <div class="hero-stats">
+      <div><strong id="statKostCount">6+</strong><span>Kost terdaftar</span></div>
+      <div><strong>0.3 km</strong><span>Kost terdekat dari gerbang</span></div>
+      <div><strong>Rp 280rb</strong><span>Mulai dari harga ini /bulan</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="container section" id="katalog">
+  <div class="section-head">
+    <div>
+      <h2>Katalog Kost Sekitar Unimal</h2>
+      <p>Filter sesuai budget dan kebutuhanmu.</p>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <input type="text" id="searchInput" class="grow" placeholder="🔍 Cari nama atau lokasi kost...">
+    <select id="filterTipe">
+      <option value="">Semua Tipe</option>
+      <option value="Putra">Putra</option>
+      <option value="Putri">Putri</option>
+      <option value="Campur">Campur</option>
+    </select>
+    <select id="filterHarga">
+      <option value="">Semua Harga</option>
+      <option value="under400">Di bawah Rp 400rb</option>
+      <option value="400to500">Rp 400rb – Rp 500rb</option>
+      <option value="over500">Di atas Rp 500rb</option>
+    </select>
+    <select id="filterUrut">
+      <option value="terdekat">Urutkan: Terdekat</option>
+      <option value="termurah">Termurah</option>
+      <option value="termahal">Termahal</option>
+      <option value="rating">Rating Tertinggi</option>
+    </select>
+  </div>
+
+  <p class="result-count" id="resultCount"></p>
+  <div class="grid" id="kostGrid"></div>
+</main>
+
+<section class="container section" id="tentang">
+  <div class="panel" style="display:flex; gap:24px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+    <div style="max-width:520px;">
+      <h2 style="font-size:1.4rem;">Kenapa FindKost?</h2>
+      <p style="color:var(--ink-soft); margin:0;">Dibuat khusus untuk mahasiswa Unimal — semua data kost menampilkan jarak riil ke kampus, harga transparan, dan ulasan dari penghuni sebelumnya, supaya kamu nggak salah pilih kost.</p>
+    </div>
+    <a class="btn btn-primary" href="register.html">Daftar Sekarang</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <h4>FindKost</h4>
+      <p>Platform pencarian kost mahasiswa<br>sekitar Kampus Unimal, Aceh Utara.</p>
+    </div>
+    <div>
+      <h4>Navigasi</h4>
+      <p><a href="index.html">Beranda</a></p>
+      <p><a href="index.html#katalog">Katalog Kost</a></p>
+      <p><a href="login.html">Masuk</a></p>
+    </div>
+    <div>
+      <h4>Kontak</h4>
+      <p>Reuleut, Muara Batu<br>Aceh Utara, Aceh</p>
+    </div>
+  </div>
+  <div class="footer-bottom container">© 2026 FindKost. Dibuat untuk mahasiswa Unimal.</div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
