@@ -54,7 +54,26 @@ function initLoginForm(){
   });
 }
 
+function renderAuthNav(){
+  const nav = document.getElementById("authNav");
+  if(!nav) return;
+  const raw = localStorage.getItem("findkost_user");
+  if(!raw){
+    return; // belum login, biarkan tombol Masuk/Daftar tampil apa adanya
+  }
+  const user = JSON.parse(raw);
+  nav.innerHTML = `
+    <span style="font-weight:700; font-size:.9rem; color:var(--ink);">Hai, ${user.nama.split(" ")[0]}</span>
+    <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">Keluar</button>
+  `;
+  document.getElementById("logoutBtn").addEventListener("click", () => {
+    localStorage.removeItem("findkost_user");
+    window.location.href = "index.html";
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initRegisterForm();
   initLoginForm();
+  renderAuthNav();
 });
