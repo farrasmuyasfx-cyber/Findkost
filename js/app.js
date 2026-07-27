@@ -73,13 +73,29 @@ document.addEventListener("DOMContentLoaded", () => {
     heroForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const kata = document.getElementById("heroSearchInput").value;
-      window.location.href = "index.html?q=" + encodeURIComponent(kata) + "#katalog";
+      const tipe = document.getElementById("heroTipe").value;
+      const urut = document.getElementById("heroUrut").value;
+      const paramsUrl = new URLSearchParams();
+      if(kata) paramsUrl.set("q", kata);
+      if(tipe) paramsUrl.set("tipe", tipe);
+      if(urut) paramsUrl.set("urut", urut);
+      window.location.href = "index.html?" + paramsUrl.toString() + "#katalog";
     });
   }
 
   const params = new URLSearchParams(window.location.search);
+  let adaFilterDariHero = false;
   if(params.get("q")){
     document.getElementById("searchInput").value = params.get("q");
-    applyFilters();
+    adaFilterDariHero = true;
   }
+  if(params.get("tipe")){
+    document.getElementById("filterTipe").value = params.get("tipe");
+    adaFilterDariHero = true;
+  }
+  if(params.get("urut")){
+    document.getElementById("filterUrut").value = params.get("urut");
+    adaFilterDariHero = true;
+  }
+  if(adaFilterDariHero) applyFilters();
 });

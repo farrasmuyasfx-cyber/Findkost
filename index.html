@@ -35,12 +35,22 @@
         <input type="text" id="heroSearchInput" placeholder="Misal: Reuleut, Bukit Indah...">
       </div>
       <div class="field">
-        <label>Tipe kost</label>
-        <select disabled><option>Semua tipe</option></select>
+        <label for="heroTipe">Tipe kost</label>
+        <select id="heroTipe">
+          <option value="">Semua tipe</option>
+          <option value="Putra">Putra</option>
+          <option value="Putri">Putri</option>
+          <option value="Campur">Campur</option>
+        </select>
       </div>
       <div class="field">
-        <label>Jarak dari kampus</label>
-        <select disabled><option>Terdekat dulu</option></select>
+        <label for="heroUrut">Jarak dari kampus</label>
+        <select id="heroUrut">
+          <option value="terdekat">Terdekat dulu</option>
+          <option value="termurah">Termurah dulu</option>
+          <option value="termahal">Termahal dulu</option>
+          <option value="rating">Rating tertinggi</option>
+        </select>
       </div>
       <button type="submit" class="btn btn-gold">Cari Kost</button>
     </form>
