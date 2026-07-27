@@ -252,4 +252,4 @@ textarea{ width:100%; border:1px solid var(--line); border-radius:8px; padding:1
   .filter-bar select, .filter-bar input{ width:100%; }
   .grid{ grid-template-columns:1fr; }
   .nav .logo{ font-size:1rem; }
-}
+}}
