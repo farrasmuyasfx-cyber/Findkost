@@ -31,7 +31,7 @@ function renderDetail(){
   wrap.innerHTML = `
     <div class="detail-grid">
       <div>
-        <div class="detail-media"><div class="roof-mark"></div></div>
+        <div class="detail-media" ${kost.gambar ? `style="background-image:url('${kost.gambar}'); background-size:cover; background-position:center;"` : ""}>${kost.gambar ? "" : `<div class="roof-mark"></div>`}</div>
         <div class="detail-gallery"><div></div><div></div><div></div><div></div></div>
 
         <div class="panel" style="margin-top:20px;">

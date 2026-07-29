@@ -14,8 +14,8 @@ function renderGrid(list){
 
   grid.innerHTML = list.map(k => `
     <a class="card" href="kost.html?id=${k.id}">
-      <div class="card-media">
-        <div class="roof-mark"></div>
+      <div class="card-media" ${k.gambar ? `style="background-image:url('${k.gambar}'); background-size:cover; background-position:center;"` : ""}>
+        ${k.gambar ? "" : `<div class="roof-mark"></div>`}
         <span class="badge">${k.tipe}</span>
         <span class="distance">${k.jarakKampus} km dari Unimal</span>
       </div>
