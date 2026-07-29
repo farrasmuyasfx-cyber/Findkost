@@ -101,6 +101,18 @@ function renderDetail(){
         </div>
 
         <div class="panel">
+          <h2 style="font-size:1.1rem;">Bayar via QRIS (DANA)</h2>
+          <p style="font-size:.88rem; color:var(--ink-soft); margin-top:0;">Scan kode QRIS di bawah pakai aplikasi DANA / e-wallet lain, lalu konfirmasi pembayaranmu ke Admin lewat WhatsApp.</p>
+          <div style="display:flex; justify-content:center; padding:14px; background:#fff; border:1px solid var(--line); border-radius:10px;">
+            <img src="assets/qris-dana.jpg" alt="QRIS DANA FindKost" style="max-width:220px; width:100%;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <p style="display:none; font-size:.85rem; color:var(--ink-soft); text-align:center;">Gambar QRIS belum tersedia. Hubungi admin untuk info pembayaran.</p>
+          </div>
+          <a class="btn btn-gold btn-block" style="margin-top:12px;"
+             href="${buatLinkWA('Halo Admin FindKost, saya sudah transfer via QRIS DANA untuk ' + kost.nama + ' seharga ' + formatRupiah(kost.harga) + '. Berikut saya lampirkan bukti transfernya.')}"
+             target="_blank" rel="noopener">Konfirmasi Pembayaran via WhatsApp</a>
+        </div>
+
+        <div class="panel">
           <h2 style="font-size:1.1rem;">Informasi Pemilik</h2>
           <div class="owner-card">
             <div class="owner-avatar">${initial}</div>
